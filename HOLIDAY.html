@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Standby schedule</title>
+
+<script>
+/* ============================================================
+   EDIT ONLY THIS PART
+   - Dates: year-month-day, for example "2026-12-25"
+   - draft: true  = shows "Test, can change"
+     draft: false = shows "Confirmed"
+   - Keep the quote marks "" and the commas ,
+   ============================================================ */
+
+const UPDATED = "2026-12-23";
+
+const TEAM = {
+  engineers:   ["Hanania", "Syuhada", "Raja"],
+  technicians: ["Zikri", "Alif", "Amer", "Izuddin", "Hanif", "Zaidi", "Raqib", "Arsyad"]
+};
+
+// WEEKENDS: write the Saturday date. Sunday is automatic.
+const WEEKENDS = [
+  { saturday: "2026-11-14", duty: ["Alif", "Izuddin"] },
+  { saturday: "2026-11-21", duty: ["Amer", "Hanif"] },
+  { saturday: "2026-11-28", duty: ["Alif", "Zikri"] },
+  { saturday: "2026-12-05", duty: ["Amer", "Izuddin"] },
+  { saturday: "2026-12-12", duty: ["Alif", "Hanif"] },
+  { saturday: "2026-12-19", duty: ["Amer", "Zikri"] },
+  { saturday: "2026-12-26", duty: ["Alif", "Izuddin"] },
+  { saturday: "2027-01-02", duty: ["Amer", "Hanif"] },
+  { saturday: "2027-01-09", duty: ["Alif", "Zikri"] },
+  { saturday: "2027-01-16", duty: ["Amer", "Izuddin"] },
+  { saturday: "2027-01-23", duty: ["Alif", "Hanif"] },
+  { saturday: "2027-01-30", duty: ["Amer", "Zikri"] }
+];
+
+// HOLIDAYS
+const SCHEDULE = [
+  {
+    name: "Christmas",
+    start: "2026-12-25", end: "2026-12-25", draft: true,
+    engineer: "Hanania",
+    MBJB: "Zikri", MBPG: "Zikri", MBIP: "Alif", MPKU: "Alif", MDT: "Raqib"
+  },
+  {
+    name: "Chinese New Year",
+    start: "2027-02-05", end: "2027-02-08", draft: true,
+    engineer: "Hanania",
+    MBJB: "Amer", MBPG: "Alif", MBIP: "Alif", MPKU: "Amer", MDT: "Arsyad"
+  },
+  {
+    name: "Raya Puasa, group 1",
+    start: "2027-03-06", end: "2027-03-08", draft: true,
+    engineer: "Syuhada",
+    MBJB: "Zikri", MBPG: "Zikri", MBIP: "Amer", MPKU: "Amer", MDT: "Zaidi"
+  },
+  {
+    name: "Raya Puasa, group 2",
+    start: "2027-03-09", end: "2027-03-11", draft: true,
+    engineer: "Hanania",
+    MBJB: "Izuddin", MBPG: "Izuddin", MBIP: "Hanif", MPKU: "Hanif", MDT: "Raqib"
+  },
+  {
+    name: "Raya Puasa, group 3",
+    start: "2027-03-12", end: "2027-03-14", draft: true,
+    engineer: "Raja",
+    MBJB: "Zaidi", MBPG: "Zaidi", MBIP: "Alif", MPKU: "Alif", MDT: "Arsyad"
+  }
+];
+
+/* ============================================================
+   DO NOT EDIT BELOW THIS LINE
+   ============================================================ */
+</script>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#0a2540;--soft:#536479;--line:#d9e0e8;--field:#fff;--tint:#e3f3fd;--deep:#0a2540;--sky:#8fd3ff}
+@media(prefers-color-scheme:dark){:root{--bg:#071a2e;--ink:#eef5fb;--soft:#a3b4c6;--line:#23405c;--field:#0d2742;--tint:#123a5c}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.band{padding:clamp(36px,5vw,64px) max(20px,calc((100vw - 1120px)/2))}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.soft{color:var(--soft)}
+button,select,input{font:inherit;color:inherit;min-height:48px;border-radius:8px;border:1px solid var(--soft);background:var(--field);padding:10px 14px}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid #2b9be6;outline-offset:2px}
+
+#top{background:var(--deep);color:#fff;padding-block:28px clamp(32px,4vw,48px)}
+.bar{display:flex;justify-content:space-between;gap:16px;font-size:15px}.bar h1{font-size:17px;font-weight:600}.bar span,#top .soft{color:#b4c8db}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:36px 64px;align-items:end;margin-top:clamp(30px,4vw,48px)}
+#count{color:var(--sky);font-size:18px;font-weight:600}
+#who{font-size:clamp(42px,6.5vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.025em;margin:8px 0 14px;overflow-wrap:break-word}
+#when{font-size:19px}
+.hero{min-height:236px}#now{display:grid}#now div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0;border-top:1px solid #2b4a69}#now b{font-size:21px;font-weight:500}#now span{color:#b4c8db;text-align:right}
+#tabs{margin-top:28px}#tabs p{font-weight:600;margin-bottom:10px}#tabs div{display:flex;flex-wrap:wrap;gap:8px}
+#tabs button{background:#12324f;border-color:#3d6186;color:#fff;border-radius:10px;text-align:left;line-height:1.3;padding:9px 16px}#tabs button[aria-pressed=false]:hover{background:#1b4468}
+#tabs small{display:block;font-size:14px;font-weight:400;color:#b4c8db}
+#tabs [aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#0a2540}#tabs [aria-pressed=true] small{color:#0a2540}
+#pick{background:var(--tint);padding-block:20px}#pick label{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:18px;font-weight:700}#pick select{font-weight:400;min-width:200px}
+table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+th,td{padding:10px 2px;text-align:center;border-radius:8px}thead th{font-size:17px;font-weight:700}
+th:first-child{text-align:left;width:26%;white-space:nowrap}tbody th{font-weight:600}
+tbody td{background:light-dark(#f1f4f7,#0d2742);height:52px;font-weight:700;line-height:1.15}
+td.on{background:var(--sky);color:#0a2540}tr.past td.on{background:var(--tint);color:var(--soft)}tr.past th{color:var(--soft);font-weight:400}
+tr.mon th{padding:16px 0 4px;font-size:17px;font-weight:700}tr.now th{color:light-dark(#0b6cb0,#8fd3ff)}tr.now small{display:block;font-size:14px}
+tfoot :is(td,th){border-top:2px solid var(--line);border-radius:0;font-weight:700;font-size:18px}
+.dim{opacity:.3}
+@media(max-width:600px){#tabs div{display:grid;grid-template-columns:1fr 1fr}#tabs button{padding:8px 12px;font-size:15px}th,td{font-size:14px!important}thead th{font-size:13px!important;letter-spacing:-.02em}table{border-spacing:3px}th:first-child{width:76px}}
+
+.head{margin-bottom:22px}.head p{margin-top:8px;max-width:62ch}
+#cards article{display:grid;grid-template-columns:210px 1fr 2fr;gap:12px 32px;align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+#cards article:last-child{border-bottom:1px solid var(--line)}
+.date{font-size:clamp(28px,3vw,34px);line-height:1.1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.date small{display:block;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.4;margin-top:8px;color:var(--soft)}
+h3{font-size:22px;line-height:1.2;font-weight:600}
+.tag{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--soft);color:var(--soft)}.tag.ok{background:var(--deep);border-color:var(--deep);color:#fff}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:stretch}
+.crew div{background:var(--tint);border-radius:8px;padding:12px 14px;transition:background .2s}.crew b{display:block;font-size:18px;font-weight:600;line-height:1.3}.crew span{font-size:14px;color:var(--soft);display:block}
+.crew .eng{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.crew .me{background:var(--deep);color:#fff;box-shadow:0 0 0 2px var(--sky)}.crew .me span{color:#c9dbeb}
+article.past{opacity:.5}
+
+#ask{background:var(--tint)}#ask .two{display:grid;grid-template-columns:1fr 1.4fr;gap:28px 64px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}form label{display:grid;gap:5px;font-weight:600;font-size:15px}form :is(input,select){width:100%;font-weight:400;font-size:16px}
+form button{background:var(--deep);color:#fff;border-color:var(--deep);grid-column:1/-1}form button:hover{background:#16395d}#err{grid-column:1/-1;font-weight:600}#err:empty{display:none}
+footer{background:var(--deep);color:#b4c8db;font-size:15px;padding-block:24px!important}
+@media(max-width:820px){.hero,#ask .two{grid-template-columns:1fr}#cards article{grid-template-columns:132px 1fr;gap:16px 16px}.date{font-size:25px}.bar{flex-wrap:wrap;gap:0 16px}.crew{grid-column:1/-1}}
+@media(max-width:420px){.crew{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" id="top">
+<div class="bar"><h1>Who is on standby?</h1><span id="upd"></span></div>
+<div id="tabs"><p>Click a holiday to see who is on standby</p><div id="tab"></div></div>
+<div class="hero" aria-live="polite"><div><p id="count"></p><p id="who"></p><p id="when"></p></div><div id="now"></div></div>
+</header>
+
+<div class="band" id="pick"><label>What is your name?<select id="me"></select></label></div>
+<main>
+<section class="band" style="padding-bottom:0"><div class="head"><h2>Weekend standby</h2><p class="soft">2 technicians are on standby each Saturday and Sunday. Find your name at the top, then look down for "On duty".</p></div>
+<p id="none" style="font-weight:700;margin-bottom:16px" hidden>This person has no weekend duty.</p><table id="wk"></table></section>
+<section class="band"><div class="head"><h2>Holiday standby</h2><p class="soft">1 engineer and 3 technicians are on standby. The engineer monitors and receives complaints. Each technician receives complaints and goes to the site in the areas below their name.</p></div>
+<div id="cards"></div></section>
+</main>
+
+<section class="band" id="ask"><div class="two"><div><h2>You cannot do your duty?</h2>
+<p class="soft" style="margin-top:12px">Fill in this form to ask for leave or a change of duty. WhatsApp opens with the message ready. Select the standby group, then send it.</p></div>
+<form id="form">
+<label>Request<select id="type"><option>Leave</option><option>Change of duty</option></select></label>
+<label>Your name<select id="name"></select></label>
+<label>First day<input id="d1" type="date" required></label>
+<label>Last day<input id="d2" type="date"></label>
+<label style="grid-column:1/-1">Replacement<select id="rep"></select></label>
+<button>Open WhatsApp</button><p id="err" role="status"></p>
+</form></div></section>
+<footer class="band">Areas: MBJB, MBPG, MBIP, MPKU and MDT</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const AREAS = ["MBJB", "MBPG", "MBIP", "MPKU", "MDT"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const num = k => Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8)) / 864e5;
+const day = k => +k.slice(8) + " " + MON[+k.slice(5, 7) - 1];
+const wd = k => WD[new Date(num(k) * 864e5).getUTCDay()];
+const wds = h => h.start === h.end ? wd(h.start) : wd(h.start) + " to " + wd(h.end);
+const short = (a, b) => (a === b ? "" : (a.slice(0, 7) === b.slice(0, 7) ? +a.slice(8) : day(a)) + "–") + day(b);
+const span = (a, b) => short(a, b).replace("–", " – ") + " " + b.slice(0, 4);
+const d = new Date();
+const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const list = [...SCHEDULE].sort((a, b) => a.start.localeCompare(b.start));
+const all = [...TEAM.engineers, ...TEAM.technicians];
+const options = (names, first) => `<option value="">${first}</option>` + names.map(n => `<option>${esc(n)}</option>`).join("");
+const crew = h => h.duty ? h.duty.map(p => [p, "Technician"]) : [[h.engineer || "Not set", "Engineer"], ...[...new Set(AREAS.map(a => h[a] || "Not set"))].map(t => [t, AREAS.filter(a => (h[a] || "Not set") === t).join(", ")])];
+
+const plus1 = k => new Date((num(k) + 1) * 864e5).toISOString().slice(0, 10);
+const weekends = WEEKENDS.map(w => ({ name: "Weekend", start: w.saturday, end: plus1(w.saturday), duty: w.duty })).sort((a, b) => a.start.localeCompare(b.start));
+const next = list.find(h => h.end >= today);
+function cover(h) {
+  $("tab").innerHTML = list.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${x === h}">${esc(x.name)}<small>${short(x.start, x.end)}</small></button>`).join("");
+  if (!h) { $("count").textContent = ""; $("who").textContent = "No future holiday duty"; $("when").textContent = $("now").textContent = ""; return; }
+  const n = num(h.start) - num(today), first = h === next ? "Next holiday standby, " : "Holiday standby, ";
+  $("count").textContent = h.end < today ? "This holiday is finished" : n <= 0 ? "On standby now" : first + (n === 1 ? "tomorrow" : "in " + n + " days");
+  $("who").textContent = h.name;
+  $("when").textContent = wds(h) + ", " + span(h.start, h.end) + (h.draft ? ". This is a test. Names and dates can change." : "");
+  $("now").innerHTML = crew(h).map(([p, j]) => `<div><b>${esc(p)}</b><span>${j}</span></div>`).join("");
+}
+$("tab").onclick = e => { const b = e.target.closest("button"); if (!b) return; const i = b.dataset.i; cover(list[i]); $("tab").querySelector(`[data-i="${i}"]`).focus({ preventScroll: true }); };
+cover(next);
+
+function table() {
+  const me = $("me").value, cols = TEAM.technicians.filter(t => weekends.some(w => w.duty.includes(t)));
+  const dim = c => me && cols.includes(me) && c !== me ? " dim" : "", soon = weekends.find(w => w.end >= today);
+  let last = "";
+  $("none").hidden = !me || cols.includes(me);
+  $("wk").innerHTML = `<thead><tr><th>Date</th>${cols.map(c => `<th class="${dim(c)}">${esc(c)}</th>`).join("")}</tr></thead><tbody>` + weekends.map(w => {
+    const m = MON[+w.start.slice(5, 7) - 1] + " " + w.start.slice(0, 4), head = m !== last ? `<tr class="mon"><th colspan="${cols.length + 1}">${m}</th></tr>` : ""; last = m;
+    return head + `<tr class="${w.end < today ? "past" : w === soon ? "now" : ""}"><th>${short(w.start, w.end)}${w === soon ? "<small>Next</small>" : ""}</th>${cols.map(c => `<td class="${w.duty.includes(c) ? "on" : ""}${dim(c)}">${w.duty.includes(c) ? "On duty" : ""}</td>`).join("")}</tr>`;
+  }).join("") + `</tbody><tfoot><tr><th>Total</th>${cols.map(c => `<td class="${dim(c)}">${weekends.filter(w => w.duty.includes(c)).length}</td>`).join("")}</tr></tfoot>`;
+}
+
+function cards() {
+  const me = $("me").value;
+  $("cards").innerHTML = list.filter(h => !me || crew(h).some(c => c[0] === me)).map(h => `<article class="${h.end < today ? "past" : ""}"><p class="date">${short(h.start, h.end)}<small>${wds(h)} (${h.end.slice(0, 4)})</small></p><div><h3>${esc(h.name)}</h3><span class="tag${h.draft ? "" : " ok"}">${h.draft ? "Test, can change" : "Confirmed"}</span></div><div class="crew">${crew(h).map(([p, j]) => `<div class="${j === "Engineer" ? "eng" : ""}${me && p === me ? " me" : ""}"><b>${esc(p)}</b><span>${j}</span></div>`).join("")}</div></article>`).join("") || "<p>This person has no holiday duty.</p>";
+}
+$("me").innerHTML = options(all, "Show all persons");
+$("name").innerHTML = options(all, "Select your name");
+$("rep").innerHTML = options(all, "Not known");
+$("upd").textContent = "Updated " + span(UPDATED, UPDATED);
+$("me").onchange = () => { cards(); table(); };
+cards(); table();
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const n = $("name").value, a = $("d1").value, b = $("d2").value || a;
+  $("err").textContent = !n ? "Select your name." : b < a ? "The last day must be on or after the first day." : $("rep").value === n ? "Select a different person as the replacement." : "";
+  if ($("err").textContent) return;
+  const text = `*Standby request: ${$("type").value}*\nName: ${n}\nDates: ${span(a, b)}\nReplacement: ${$("rep").value || "Not known"}`;
+  location.href = "https://wa.me/?text=" + encodeURIComponent(text);
+};
+}
+</script>
+</body>
+</html>
